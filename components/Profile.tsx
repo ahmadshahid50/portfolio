@@ -1,4 +1,4 @@
-import { ArrowRight, Briefcase, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, Briefcase, GraduationCap, Sparkles } from "lucide-react";
 
 export default function Profile() {
   const details = [
@@ -79,6 +79,48 @@ export default function Profile() {
               {item}
             </div>
           ))}
+        </div>
+
+        <div className="mt-16 border-t border-white/10 pt-10">
+          <div className="mb-6 flex items-center gap-3">
+            <GraduationCap size={18} className="text-emerald-300" />
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-emerald-300/90">
+              Study
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              {
+                level: "Matric",
+                institution: "High School",
+                detail: "Secondary Education",
+              },
+              {
+                level: "Intermediate",
+                institution: "Govt College Township",
+                detail: "Higher Secondary Education",
+              },
+              {
+                level: "BSCS",
+                institution: "University of Lahore",
+                detail: "Batch 2022-2026",
+              },
+            ].map((study) => (
+              <article
+                key={study.level}
+                className="rounded border border-white/10 bg-[#0b0d0f] p-5"
+              >
+                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+                  {study.level}
+                </p>
+                <h3 className="mt-3 text-lg font-semibold text-zinc-100">
+                  {study.institution}
+                </h3>
+                <p className="mt-2 text-sm text-zinc-400">{study.detail}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

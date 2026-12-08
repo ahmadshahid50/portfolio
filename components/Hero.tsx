@@ -44,6 +44,7 @@ export default function Hero() {
                 "Frontend engineering",
                 "React / Next.js",
                 "UI / performance",
+                "Typescript / JavaScript",
               ].map((item) => (
                 <span
                   key={item}
