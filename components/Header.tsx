@@ -1,5 +1,6 @@
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Menu, Sparkles, X } from "lucide-react";
 import { navItems } from "@/data/navigation";
 
 type HeaderProps = {
@@ -8,6 +9,13 @@ type HeaderProps = {
 };
 
 export default function Header({ activeId, onNavigate }: HeaderProps) {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleMobileNavigate = (id: string) => {
+    onNavigate(id);
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#050505]/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
@@ -64,35 +72,48 @@ export default function Header({ activeId, onNavigate }: HeaderProps) {
             Let&apos;s Talk
             <ArrowUpRight size={12} />
           </Link>
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-200 transition hover:border-emerald-300/40 hover:text-emerald-200 md:hidden"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-section-navigation"
+          >
+            {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </div>
 
-      <nav
-        aria-label="Mobile section navigation"
-        className="border-t border-white/10 bg-[#07090a]/95 md:hidden"
-      >
-        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3">
-          {navItems.map((item) => {
-            const isActive = activeId === item.id;
+      {isMobileMenuOpen ? (
+        <nav
+          id="mobile-section-navigation"
+          aria-label="Mobile section navigation"
+          className="border-t border-white/10 bg-[#07090a]/95 px-4 py-3 md:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            {navItems.map((item) => {
+              const isActive = activeId === item.id;
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`shrink-0 rounded-full border px-3 py-2 text-[10px] font-medium uppercase tracking-[0.2em] transition ${
-                  isActive
-                    ? "border-emerald-300/40 bg-emerald-300/10 text-emerald-100"
-                    : "border-white/10 bg-white/2 text-zinc-300"
-                }`}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
-      </nav>
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleMobileNavigate(item.id)}
+                  className={`rounded-full border px-3 py-2 text-left text-[10px] font-medium uppercase tracking-[0.2em] transition ${
+                    isActive
+                      ? "border-emerald-300/40 bg-emerald-300/10 text-emerald-100"
+                      : "border-transparent text-zinc-300 hover:border-white/10 hover:bg-white/2"
+                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      ) : null}
     </header>
   );
 }
